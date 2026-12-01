@@ -92,6 +92,7 @@ content:
           - name: concertStartAt
             label: Konsertstart
             type: date
+            default: ""
             options:
               time: true
               format: yyyy-MM-dd HH:mm
