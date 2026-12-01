@@ -64,6 +64,9 @@ const ogImageUrl = "https://mandaljazz.no" + encodeURI(ogImagePath);
           image: ogImageUrl,
           url: Astro.request.url,
         },
+        optional: {
+          siteName: "Mandaljazz",
+        },
         image: {
           alt: "Mandaljazz 2027",
           width: 1200,
