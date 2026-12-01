@@ -4,7 +4,7 @@ import classNames from "classnames";
 import partition from "lodash/partition";
 
 import ArtistCard from "../components/ArtistCard.astro";
-// import BuyTicketsButton from "../components/BuyTicketsButton.astro";
+import BuyTicketsButton from "../components/BuyTicketsButton.astro";
 // import Spotify from "../components/Spotify.astro";
 import Layout from "../layouts/Layout.astro";
 import { getArtistUrl } from "../utils/artist";
@@ -148,7 +148,7 @@ const byOrder = (a, b) => {
         </ul>
       </div>
       <!-- <Spotify src="https://open.spotify.com/playlist/08T1vf3NqWTr99yVF8ZKWv" /> -->
-      {/* <BuyTicketsButton class="mx-auto w-fit" /> */}
+      <BuyTicketsButton class="mx-auto w-fit" earlyBird="right" />
     </div>
   </main>
 </Layout>

@@ -21,41 +21,41 @@ const {
 ---
 
 <div class={`group relative ${extraClasses}`}>
-  {
-    earlyBird && (
-      <div
-        class={classNames("absolute -top-3 z-10 sm:-top-4", {
-          "-right-8": earlyBird === "right",
-          "-left-8": earlyBird === "left",
-        })}
-      >
-        <div
-          class={classNames(
-            "transform rounded-full bg-dark-red px-3 py-1 text-xs font-semibold leading-3 text-white transition-transform duration-500 group-hover:scale-110 sm:text-sm",
-            {
-              "rotate-12": earlyBird === "right",
-              "-rotate-12": earlyBird === "left",
-            },
-          )}
-        >
-          <span>Early bird</span>
-        </div>
-      </div>
-    )
-  }
   <a
     class={classNames(
-      "bg-red block -translate-y-1 rounded-lg text-center font-display text-sm text-beige shadow-solid transition-all duration-500 hover:-translate-y-2 hover:translate-x-1 hover:shadow-solid-hover",
+      "bg-red block -translate-y-1 rounded-lg text-center font-display text-sm text-beige shadow-solid transition-all duration-500 group-hover:-translate-y-2 group-hover:translate-x-1 group-hover:shadow-solid-hover",
       {
         "px-4 py-4 md:text-xl": size === "large",
         "px-3 py-1.5 md:text-base": size === "small",
       },
     )}
-    href={externalTicketUrl ??
-      "https://tikkio.com/events/60317-mandaljazz-2026"}
+    href={externalTicketUrl ?? "https://secure.tickster.com/23t0vb9uup0tzgm"}
     rel="noopener nofollow"
     target="_blank"
-    >{
+  >
+    {
+      earlyBird && (
+        <div
+          class={classNames("absolute -top-3 z-10 font-display sm:-top-4", {
+            "-right-8": earlyBird === "right",
+            "-left-8": earlyBird === "left",
+          })}
+        >
+          <div
+            class={classNames(
+              "transform rounded-full bg-dark-red px-3 py-1 text-xs leading-3 text-white transition-transform duration-1000 group-hover:scale-110 sm:text-sm",
+              {
+                "rotate-12": earlyBird === "right",
+                "-rotate-12": earlyBird === "left",
+              },
+            )}
+          >
+            <span>Early bird</span>
+          </div>
+        </div>
+      )
+    }
+    {
       isFree
         ? "Reserver gratisbillett"
         : fewTickets

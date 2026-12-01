@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 
-// import BuyTicketsButton from "../components/BuyTicketsButton.astro";
+import BuyTicketsButton from "../components/BuyTicketsButton.astro";
 import Link from "../components/Link.astro";
 import VenueMap from "../components/VenueMap.astro";
 import Layout from "../layouts/Layout.astro";
@@ -138,7 +138,10 @@ const accommodations = await Promise.all(
         <div
           class="sticky bottom-4 top-auto flex h-fit flex-col items-end gap-3 space-y-2 md:bottom-auto md:top-24 md:col-span-2 lg:col-span-1"
         >
-          {/* <BuyTicketsButton class="mx-auto w-fit md:mx-0 md:w-48" /> */}
+          <BuyTicketsButton
+            class="mx-auto w-fit md:mx-0 md:w-48"
+            earlyBird="right"
+          />
           <!-- <Image
             src={imagePathToSrc("/src/images/profil/frimerke-sykkeltur.png")}
             class="hidden w-48 md:block"
