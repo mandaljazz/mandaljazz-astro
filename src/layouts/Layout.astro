@@ -33,6 +33,13 @@ export interface Props {
 }
 
 const { title, description, image } = Astro.props;
+
+// Serve the OpenGraph image from /og/... (build-time resized to 1200x630, see
+// src/pages/og/[...path].ts) so social crawlers don't reject oversized files.
+const ogImagePath = image?.startsWith("/")
+  ? `/og${image}`
+  : (image ?? "/og/profil/banner.png");
+const ogImageUrl = "https://mandaljazz.no" + encodeURI(ogImagePath);
 ---
 
 <!doctype html>
@@ -54,14 +61,19 @@ const { title, description, image } = Astro.props;
         basic: {
           title: `${title} `,
           type: "website",
-          image:
-            "https://mandaljazz.no" +
-            encodeURI(image ? image : "/profil/banner.png"),
+          image: ogImageUrl,
           url: Astro.request.url,
         },
         image: {
           alt: "Mandaljazz 2027",
+          width: 1200,
+          height: 630,
         },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        image: ogImageUrl,
+        imageAlt: "Mandaljazz 2027",
       }}
     />
   </head>
