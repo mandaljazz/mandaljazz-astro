@@ -117,7 +117,7 @@ content:
             type: boolean
             default: false
           - name: hideFromArtistList
-            label: Skjul fra artistliste
+            label: Skjul fra forsiden
             type: boolean
             default: false
           - name: isFree
