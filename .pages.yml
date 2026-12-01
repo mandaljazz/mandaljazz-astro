@@ -42,7 +42,7 @@ content:
         required: true
         options:
           media: public-images
-          path: public/artist/2026
+          path: public/artist/2027
           extensions: [png, jpg, jpeg, webp, svg, gif]
       - name: imageAttribution
         label: Fotograf
@@ -52,7 +52,7 @@ content:
         type: rich-text
         options:
           media: public-images
-          path: public/artist/2026
+          path: public/artist/2027
           extensions: [png, jpg, jpeg, webp, svg, gif]
       - name: author
         label: Forfatter

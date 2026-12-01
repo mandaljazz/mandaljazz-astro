@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
   return artists.map((artist) => {
     // Parse slug to extract year and slug parts
-    // Slugs from content collections include folder path: "2026/pumpegris" or "2023/snus"
+    // Slugs from content collections include folder path: "2027/pumpegris" or "2023/snus"
     const slugParts = artist.slug.split("/");
     const year =
       slugParts.length > 1 ? slugParts[0] : new Date().getFullYear().toString();

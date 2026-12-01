@@ -59,9 +59,9 @@ const artists = artistEntries
     slug: entry.slug,
     frontmatter: entry.data,
   }))
-  // Filter to only show current year artists (2026) for navigation
+  // Filter to only show current year artists (2027) for navigation
   .filter((artist) => {
-    const currentYear = "2026";
+    const currentYear = "2027";
     return (
       artist.slug.startsWith(`${currentYear}/`) || artist.slug === currentYear
     );

@@ -35,9 +35,9 @@ const artists: Array<{
     slug: entry.slug,
     frontmatter: entry.data,
   }))
-  // Filter to only show current year artists (2026)
+  // Filter to only show current year artists (2027)
   .filter((artist) => {
-    const currentYear = "2026";
+    const currentYear = "2027";
     return (
       artist.slug.startsWith(`${currentYear}/`) || artist.slug === currentYear
     );
@@ -289,8 +289,8 @@ const concertsGroupedByDay = Object.entries(
       }
       {/* <BuyTicketsButton class="mx-auto w-fit" /> */}
       <!-- <Image
-        src={programPlakat2026}
-        alt="Mandaljazz program 2026"
+        src={programPlakat2027}
+        alt="Mandaljazz program 2027"
         quality={100}
         width={720}
         class="mx-auto max-w-72 md:max-w-md"
