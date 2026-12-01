@@ -173,6 +173,7 @@ content:
             label: Ny konsertstart
             type: date
             description: "Ny konsertstarttid hvis konsert er flyttet"
+            default: ""
             options:
               time: true
               format: yyyy-MM-dd HH:mm
@@ -255,6 +256,7 @@ content:
       - name: updatedAt
         label: Oppdatert
         type: date
+        default: ""
         options:
           time: true
           format: yyyy-MM-dd HH:mm
