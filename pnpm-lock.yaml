@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@iconify-json/ion':
-        specifier: ^1.2.7
-        version: 1.2.7
+        specifier: ^1.2.8
+        version: 1.2.8
       '@yeskunall/astro-umami':
         specifier: 0.0.9
         version: 0.0.9(astro@5.18.2(@types/node@24.19.1)(jiti@1.21.7)(rollup@4.63.1)(typescript@5.9.3)(yaml@2.9.0))
@@ -509,8 +509,8 @@ packages:
       prettier-plugin-ember-template-tag:
         optional: true
 
-  '@iconify-json/ion@1.2.7':
-    resolution: {integrity: sha512-ZJNG5kLCbTPr68mdP0jx6Q3lB9AMEQKO2+VvIjuJ2llGFICBLD+cvESn/qGDRIqSfk2D3PrFMf/Qg8WKIUV7cg==}
+  '@iconify-json/ion@1.2.8':
+    resolution: {integrity: sha512-ycrWwp9Z85pXD8foFybi8t7kK6u1PUtl5SWs9sywcNWRVoyL9w5iUwq1QCJzp0oL/VaJOVMEjt00xjKptgwdEQ==}
 
   '@iconify/tools@5.0.14':
     resolution: {integrity: sha512-wJ4ZE3/HZh2iBqLwG+8FOMHe7CMJAJqwSXZSpPwMdj1gZM3Z4t2hbQMVw4Vm45oQ985qn0g89PUIcDEdKTheBA==}
@@ -2944,7 +2944,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@iconify-json/ion@1.2.7':
+  '@iconify-json/ion@1.2.8':
     dependencies:
       '@iconify/types': 2.0.0
 

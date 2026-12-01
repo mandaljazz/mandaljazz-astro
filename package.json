@@ -15,7 +15,7 @@
     "fetch-from-flickr": "node scripts/fetch-from-flickr.js"
   },
   "dependencies": {
-    "@iconify-json/ion": "^1.2.7",
+    "@iconify-json/ion": "^1.2.8",
     "@yeskunall/astro-umami": "0.0.9",
     "astro-icon": "^1.2.0",
     "classnames": "2.5.1",
