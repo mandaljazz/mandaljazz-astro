@@ -11,167 +11,199 @@ media:
     extensions: [png, jpg, jpeg, webp, svg, gif]
 
 content:
-  - name: artist
+  - name: artister
     label: Artister
-    type: collection
-    path: src/content/artist
-    filename: "{primary}.mdx"
-    view:
-      fields: [image, title, concertStartAt, venue, order]
-      primary: title
-      sort: [order, concertStartAt, title]
-      default:
-        sort: order
-        order: desc
-    fields:
-      - name: title
-        label: Navn
-        type: string
-        required: true
-      - name: shortTitle
-        label: Kort navn
-        type: string
-        description: "Kortere navn som vises på kort. Bruk hvis artistnavnet er veldig langt."
-      - name: tagline
-        label: Tagline
-        type: string
-        description: "Kort og snappy beskrivelse som blant annet vises på kort"
-      - name: image
-        label: Bilde
-        type: image
-        required: true
-        options:
-          media: public-images
-          path: public/artist/2027
-          extensions: [png, jpg, jpeg, webp, svg, gif]
-      - name: imageAttribution
-        label: Fotograf
-        type: string
-      - name: body
-        label: Innhold
-        type: rich-text
-        options:
-          media: public-images
-          path: public/artist/2027
-          extensions: [png, jpg, jpeg, webp, svg, gif]
-      - name: author
-        label: Forfatter
-        type: reference
-        required: false
-        options:
-          collection: authors
-          label: "{name}"
-          image: "{image}"
-      - name: venue
-        label: Scene
-        type: select
-        options:
-          creatable: true
-          values:
-            [
-              Teltet,
-              Bakgården,
-              Buen (Storsalen),
-              Buen (Elvesalen),
-              Buen (Galleriet),
-              Buen,
-              Kommunestyresalen,
-              Smoi,
-              Piren Kulturrom,
-              Scene & Hobby,
-              Dynamitten,
-              Hekkholmen,
-              Hestetroa,
-              Gierts Karis Plass,
-              TBA,
-            ]
-      - name: concertStartAt
-        label: Konsertstart
-        type: date
-        options:
-          time: true
-          format: yyyy-MM-dd HH:mm
-      - name: concertEndAt
-        label: Konsertslutt
-        type: date
-        default: ""
-        options:
-          time: true
-          format: yyyy-MM-dd HH:mm
-      - name: spotifyUrl
-        label: Spotify URL
-        type: string
-      - name: youtubeUrl
-        label: YouTube URL
-        type: string
-      - name: order
-        label: Rekkefølge
-        type: number
-        description: "Rekkefølge på forsiden (høyere tall først)"
-      - name: hideFromProgram
-        label: Skjul fra program
-        type: boolean
-        default: false
-      - name: hideFromArtistList
-        label: Skjul fra artistliste
-        type: boolean
-        default: false
-      - name: isFree
-        label: Gratis
-        type: boolean
-        default: false
-      - name: requiresFreeTicket
-        label: Krever gratisbillett
-        type: boolean
-        default: false
-      - name: isMorgensolo
-        label: Morgensolo
-        type: boolean
-        default: false
-      - name: isBestillingsverk
-        label: Bestillingsverk
-        type: boolean
-        default: false
-      - name: isBarnekonsert
-        label: Barnekonsert
-        type: boolean
-        default: false
-      - name: isNonConcertEvent
-        label: Annen type event
-        type: boolean
-        default: false
-        description: "Om dette er en annen type event enn en konsert, feks Pride, After Work, etc."
-      - name: cancelled
-        label: Avlyst
-        type: boolean
-        default: false
-      - name: soldOut
-        label: Utsolgt
-        type: boolean
-        default: false
-      - name: fewTickets
-        label: Få billetter
-        type: boolean
-        default: false
-      - name: sponsoredByBergesenstiftelsen
-        label: Støttet av Bergesenstiftelsen
-        type: boolean
-        default: false
-      - name: externalTicketUrl
-        label: Ekstern billettlenke
-        type: string
-        description: "Lenke til eksternt billettsalg (hvis vi ikke selger billetter selv på Tikkio)"
-      - name: externalLink
-        label: Ekstern lenke
-        type: string
-        description: "Ekstern lenke (hvis vi ikke har artistsiden her på mandaljazz.no)"
-      - name: movedConcertStartAt
-        label: Ny konsertstart
-        type: date
-        description: "Ny konsertstarttid hvis konsert er flyttet"
-        options:
-          time: true
-          format: yyyy-MM-dd HH:mm
+    type: group
+    items:
+      - name: artist-2027
+        label: "2027"
+        type: collection
+        path: src/content/artist/2027
+        filename: "{primary}.mdx"
+        view: &artist-view
+          fields: [image, title, concertStartAt, venue, order]
+          primary: title
+          sort: [order, concertStartAt, title]
+          default:
+            sort: order
+            order: desc
+        fields: &artist-fields
+          - name: title
+            label: Navn
+            type: string
+            required: true
+          - name: shortTitle
+            label: Kort navn
+            type: string
+            description: "Kortere navn som vises på kort. Bruk hvis artistnavnet er veldig langt."
+          - name: tagline
+            label: Tagline
+            type: string
+            description: "Kort og snappy beskrivelse som blant annet vises på kort"
+          - name: image
+            label: Bilde
+            type: image
+            required: true
+            options:
+              media: public-images
+              path: public/artist
+              extensions: [png, jpg, jpeg, webp, svg, gif]
+          - name: imageAttribution
+            label: Fotograf
+            type: string
+          - name: body
+            label: Innhold
+            type: rich-text
+            options:
+              media: public-images
+              path: public/artist
+              extensions: [png, jpg, jpeg, webp, svg, gif]
+          - name: author
+            label: Forfatter
+            type: reference
+            required: false
+            options:
+              collection: authors
+              label: "{name}"
+              image: "{image}"
+          - name: venue
+            label: Scene
+            type: select
+            options:
+              creatable: true
+              values:
+                [
+                  Teltet,
+                  Bakgården,
+                  Buen (Storsalen),
+                  Buen (Elvesalen),
+                  Buen (Galleriet),
+                  Buen,
+                  Kommunestyresalen,
+                  Smoi,
+                  Piren Kulturrom,
+                  Scene & Hobby,
+                  Dynamitten,
+                  Hekkholmen,
+                  Hestetroa,
+                  Gierts Karis Plass,
+                  TBA,
+                ]
+          - name: concertStartAt
+            label: Konsertstart
+            type: date
+            options:
+              time: true
+              format: yyyy-MM-dd HH:mm
+          - name: concertEndAt
+            label: Konsertslutt
+            type: date
+            default: ""
+            options:
+              time: true
+              format: yyyy-MM-dd HH:mm
+          - name: spotifyUrl
+            label: Spotify URL
+            type: string
+          - name: youtubeUrl
+            label: YouTube URL
+            type: string
+          - name: order
+            label: Rekkefølge
+            type: number
+            description: "Rekkefølge på forsiden (høyere tall først)"
+          - name: hideFromProgram
+            label: Skjul fra program
+            type: boolean
+            default: false
+          - name: hideFromArtistList
+            label: Skjul fra artistliste
+            type: boolean
+            default: false
+          - name: isFree
+            label: Gratis
+            type: boolean
+            default: false
+          - name: requiresFreeTicket
+            label: Krever gratisbillett
+            type: boolean
+            default: false
+          - name: isMorgensolo
+            label: Morgensolo
+            type: boolean
+            default: false
+          - name: isBestillingsverk
+            label: Bestillingsverk
+            type: boolean
+            default: false
+          - name: isBarnekonsert
+            label: Barnekonsert
+            type: boolean
+            default: false
+          - name: isNonConcertEvent
+            label: Annen type event
+            type: boolean
+            default: false
+            description: "Om dette er en annen type event enn en konsert, feks Pride, After Work, etc."
+          - name: cancelled
+            label: Avlyst
+            type: boolean
+            default: false
+          - name: soldOut
+            label: Utsolgt
+            type: boolean
+            default: false
+          - name: fewTickets
+            label: Få billetter
+            type: boolean
+            default: false
+          - name: sponsoredByBergesenstiftelsen
+            label: Støttet av Bergesenstiftelsen
+            type: boolean
+            default: false
+          - name: externalTicketUrl
+            label: Ekstern billettlenke
+            type: string
+            description: "Lenke til eksternt billettsalg (hvis vi ikke selger billetter selv på Tikkio)"
+          - name: externalLink
+            label: Ekstern lenke
+            type: string
+            description: "Ekstern lenke (hvis vi ikke har artistsiden her på mandaljazz.no)"
+          - name: movedConcertStartAt
+            label: Ny konsertstart
+            type: date
+            description: "Ny konsertstarttid hvis konsert er flyttet"
+            options:
+              time: true
+              format: yyyy-MM-dd HH:mm
+      - name: artist-2026
+        label: "2026"
+        type: collection
+        path: src/content/artist/2026
+        filename: "{primary}.mdx"
+        view: *artist-view
+        fields: *artist-fields
+      - name: artist-2025
+        label: "2025"
+        type: collection
+        path: src/content/artist/2025
+        filename: "{primary}.mdx"
+        view: *artist-view
+        fields: *artist-fields
+      - name: artist-2024
+        label: "2024"
+        type: collection
+        path: src/content/artist/2024
+        filename: "{primary}.mdx"
+        view: *artist-view
+        fields: *artist-fields
+      - name: artist-2023
+        label: "2023"
+        type: collection
+        path: src/content/artist/2023
+        filename: "{primary}.mdx"
+        view: *artist-view
+        fields: *artist-fields
   - name: nyheter
     label: Nyheter
     type: collection
