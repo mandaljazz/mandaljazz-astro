@@ -8,6 +8,7 @@ export interface Props {
   earlyBird?: "left" | "right";
   fewTickets?: boolean;
   size?: "small" | "large";
+  color?: "red" | "black";
 }
 
 const {
@@ -17,13 +18,18 @@ const {
   earlyBird,
   fewTickets,
   size = "large",
+  color = "red",
 } = Astro.props;
 ---
 
 <div class={`group relative ${extraClasses}`}>
   <a
     class={classNames(
-      "bg-red block -translate-y-1 rounded-lg text-center font-display text-sm text-beige shadow-solid transition-all duration-500 group-hover:-translate-y-2 group-hover:translate-x-1 group-hover:shadow-solid-hover",
+      "block -translate-y-1 rounded-lg text-center font-display text-sm text-beige shadow-solid transition-all duration-500 group-hover:-translate-y-2 group-hover:translate-x-1 group-hover:shadow-solid-hover",
+      {
+        "bg-red": color === "red",
+        "bg-black": color === "black",
+      },
       {
         "px-4 py-4 md:text-xl": size === "large",
         "px-3 py-1.5 md:text-base": size === "small",
