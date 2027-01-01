@@ -12,8 +12,8 @@ importers:
         specifier: ^1.2.8
         version: 1.2.8
       '@yeskunall/astro-umami':
-        specifier: 0.0.9
-        version: 0.0.9(astro@5.18.2(@types/node@24.19.1)(jiti@1.21.7)(rollup@4.63.1)(typescript@5.9.3)(yaml@2.9.0))
+        specifier: 0.0.11
+        version: 0.0.11(astro@5.18.2(@types/node@24.19.1)(jiti@1.21.7)(rollup@4.63.1)(typescript@5.9.3)(yaml@2.9.0))
       astro-icon:
         specifier: ^1.2.0
         version: 1.2.0
@@ -1182,10 +1182,11 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@yeskunall/astro-umami@0.0.9':
-    resolution: {integrity: sha512-qjjVxEjOxade46Cj0mZ8r1agBMJP2e6NgCVlbyMEfbREc3Jruptq6No7G8Q+81rATaS3WnrQ/KmH9PpVvnzIpQ==}
+  '@yeskunall/astro-umami@0.0.11':
+    resolution: {integrity: sha512-uA14jbUApNAyye/4S9yH6mOK6cx5l6BH/+mLZjkx+Wqk41nMcj7ZOw0+31LrmLEW/g7Jj319/gSHOIryouH4ig==}
+    engines: {node: '>=22.23.4'}
     peerDependencies:
-      astro: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0
+      astro: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -3598,7 +3599,7 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@yeskunall/astro-umami@0.0.9(astro@5.18.2(@types/node@24.19.1)(jiti@1.21.7)(rollup@4.63.1)(typescript@5.9.3)(yaml@2.9.0))':
+  '@yeskunall/astro-umami@0.0.11(astro@5.18.2(@types/node@24.19.1)(jiti@1.21.7)(rollup@4.63.1)(typescript@5.9.3)(yaml@2.9.0))':
     dependencies:
       astro: 5.18.2(@types/node@24.19.1)(jiti@1.21.7)(rollup@4.63.1)(typescript@5.9.3)(yaml@2.9.0)
 
